@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>controller.DashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>BukuServlet</servlet-name>
+        <servlet-class>controller.BukuServlet</servlet-class>
+        <multipart-config>
+            <max-file-size>5242880</max-file-size>
+            <max-request-size>10485760</max-request-size>
+            <file-size-threshold>1048576</file-size-threshold>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BukuServlet</servlet-name>
+        <url-pattern>/buku</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AnggotaServlet</servlet-name>
+        <servlet-class>controller.AnggotaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AnggotaServlet</servlet-name>
+        <url-pattern>/anggota</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>PeminjamanServlet</servlet-name>
+        <servlet-class>controller.PeminjamanServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PeminjamanServlet</servlet-name>
+        <url-pattern>/peminjaman</url-pattern>
+    </servlet-mapping>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+</web-app>
